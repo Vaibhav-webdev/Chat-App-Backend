@@ -23,7 +23,7 @@ app.get('/', (req, res) => {
 io.on('connection', (socket) => {
   console.log('New User Connected:', socket.id);
 
-  socket.broadcast.emit('user joined', 'New User Joined');
+  socket.broadcast.emit('user joined', 'New User Joined!');
 
   socket.on('chat message', (msg) => {
     io.emit("chat message", {
