@@ -12,19 +12,29 @@
       #form > button { background: #333; border: none; padding: 0 1rem; margin: 0.25rem; border-radius: 3px; outline: none; color: #fff; }
 
       #messages { list-style-type: none; margin: 0; padding: 0; }
-      #messages > li { padding: 0.5rem 1rem; }
+      #messages > li { 
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 1.5rem;
+      }
       #messages > li:nth-child(odd) { background: #efefef; }
     </style>
   </head>
   <body>
+    <audio id="myAudio">
+  <source src="whatsapp.mp3" type="audio/mpeg">
+</audio>
     <ul id="messages"></ul>
-    <ul id="messages2"></ul>
     <form id="form" action="">
       <input id="input" autocomplete="off" /><button>Send</button>
     </form>
   </body>
   <script src="/socket.io/socket.io.js"></script>
 <script>
+  function playMusic() {
+    const audio = document.getElementById("myAudio");
+    audio.play();
+  }
   const socket = io();
 
   const form = document.getElementById('form');
@@ -45,12 +55,20 @@
   });
 
   socket.on('user joined', (msg) => {
+    const time = new Date(msg.timestamp);
+    let hour = time.getHours();
+    let minutes = time.getMinutes();
+
     const item = document.createElement('li');
     item.textContent = msg;
     messages.appendChild(item);
   });
 
   socket.on('user disconnected', (msg) => {
+    const time = new Date(msg.timestamp);
+    let hour = time.getHours();
+    let minutes = time.getMinutes();
+
     const item = document.createElement('li');
     item.textContent = msg;
     messages.appendChild(item);
@@ -58,9 +76,22 @@
 
   socket.on('chat message', (msg) => {
     const item = document.createElement('li');
-    item.textContent = `Message: ${msg}`;
+    const span = document.createElement('span');
+    const span2 = document.createElement('span');
+
+    span.textContent = `${msg.senderId}: ${msg.text}`;
+    const time = new Date(msg.timestamp);
+let hour = time.getHours();
+let minutes = time.getMinutes();
+
+    span2.textContent = `${hour}:${minutes}`
+
+    item.prepend(span)
+    item.append(span2)
+
     messages.appendChild(item);
     window.scrollTo(0, document.body.scrollHeight);
+    playMusic()
   });
 </script>
 </html>

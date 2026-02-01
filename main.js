@@ -26,7 +26,13 @@ io.on('connection', (socket) => {
   socket.broadcast.emit('user joined', 'New User Joined');
 
   socket.on('chat message', (msg) => {
-    io.emit('chat message', msg);
+    io.emit("chat message", {
+      text: msg,
+      senderId: socket.id,
+      roomId: "room456",
+      timestamp: Date(),
+});
+
   });
 
   socket.on('disconnect', () => {
