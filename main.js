@@ -44,7 +44,7 @@ io.on('connection', (socket) => {
   socket.on('chat message', (msg) => {
     io.emit("chat message", {
       text: msg.text,
-      senderId: msg.name,
+      senderId: msg.senderId,
       timestamp: new Date().toISOString(),
     });
   });
