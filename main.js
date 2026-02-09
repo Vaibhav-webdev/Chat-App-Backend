@@ -12,7 +12,7 @@ const server = createServer(app);
 app.use(cors({
   origin: [
     "http://localhost:3000",
-    "https://your-frontend-domain.vercel.app" // future prod
+    "https://pigio.vercel.app" // future prod
   ],
   methods: ["GET", "POST"],
   credentials: true
@@ -25,7 +25,7 @@ const io = new Server(server, {
   cors: {
     origin: [
       "http://localhost:3000",
-      "https://your-frontend-domain.vercel.app"
+      "https://pigio.vercel.app"
     ],
     methods: ["GET", "POST"],
     credentials: true
