@@ -36,22 +36,19 @@ const io = new Server(server, {
 /* =======================
    SOCKET EVENTS
 ======================= */
-io.on('connection', (socket) => {
-  console.log('New User Connected:', socket.id);
+io.on("connection", (socket) => {
+  console.log("User connected:", socket.id);
 
-  socket.broadcast.emit('user joined', 'New User Joined!');
-
-  socket.on('chat message', (msg) => {
+  socket.on("chat message", ({ text, senderId, groupId, timestamp }) => {
     io.emit("chat message", {
-      text: msg.text,
-      senderId: msg.senderId,
-      timestamp: new Date().toISOString(),
+      text,
+      senderId,
+      timestamp,
     });
   });
 
-  socket.on('disconnect', () => {
-    console.log('User disconnected:', socket.id);
-    socket.broadcast.emit('user disconnected', 'User Disconnected!');
+  socket.on("disconnect", () => {
+    console.log("User disconnected:", socket.id);
   });
 });
 
